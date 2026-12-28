@@ -1,50 +1,268 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>StudentOS: homework planner for high school and college</title>
-<meta name="description" content="Type homework the way you would text it, and StudentOS puts your evening in order. Classes, grades, GPA, flashcards and a focus timer, free for students 13 and older.">
+<title>Lucien: homework planner for high school and college</title>
+<meta name="description" content="Type homework the way you'd text it, and Lucien tells you when you'll be done tonight. Classes, grades, GPA, lessons and a focus candle, free for students.">
+<meta name="claude:search" content="Website for Lucien, a homework planner app for iPhone. Shows the app in day and night, with a desk lamp that switches the page, a box to try typing homework, and answers to common questions. Blue desk scene with a smiling candle.">
 <link rel="canonical" href="https://shamsgoswami.github.io/studentos/">
-<meta property="og:title" content="StudentOS: homework planner for high school and college">
-<meta property="og:description" content="Type homework the way you would text it, and StudentOS puts your evening in order. Classes, grades, GPA, flashcards and a focus timer, free for students 13 and older.">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta property="og:title" content="Lucien: know when you'll be done tonight">
+<meta property="og:description" content="Type homework the way you'd text it, and Lucien puts your evening in order. Free for students.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://shamsgoswami.github.io/studentos/">
+<meta property="og:image" content="https://shamsgoswami.github.io/studentos/og.png">
+<link rel="stylesheet" href="site.css">
+<script>try { const saved = localStorage.getItem('lamp'); if (saved === 'dark' || (!saved && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.dataset.theme = 'dark'; } catch {}</script>
 <style>
-  body { margin: 0; background: #DFE9F8; color: #011A54; font: 18px/1.6 system-ui, sans-serif; }
-  header { background: #011A54; }
-  header nav, main { max-width: 680px; margin: 0 auto; padding: 20px; }
-  header a { color: #fff; margin-right: 20px; text-decoration: none; }
-  header a:first-child { font-weight: 700; }
-  main { padding-bottom: 80px; }
-  h1 { font-size: 40px; line-height: 1.15; margin: 32px 0 8px; }
-  h2 { font-size: 22px; margin: 36px 0 4px; }
-  p { margin: 8px 0; }
-  main a { color: #0B4DDB; }
+.hero { position: relative; overflow: clip; background: linear-gradient(var(--sky), var(--bg) 78%); padding-bottom: 92px; }
+.hero::after { content: ''; position: absolute; inset: auto 0 0; height: 92px; background: linear-gradient(var(--desk) 0 72px, var(--edge) 72px); }
+.stars { position: absolute; inset: 0; opacity: .5; background: radial-gradient(circle, #fff 1.6px, transparent 2px) 30px 60px / 210px 190px, radial-gradient(circle, #fff 1px, transparent 1.5px) 120px 20px / 170px 230px; mask: linear-gradient(#000, transparent 60%); }
+.scene { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 20px; align-items: end; }
+.words { align-self: center; padding-block: 20px 70px; }
+h1 { font-size: clamp(44px, 6.6vw, 84px); }
+.words p { font-size: 20px; max-width: 34ch; color: var(--soft); }
+.words .button { margin-top: 28px; }
+.words small { display: block; margin-top: 14px; font-size: 15px; color: var(--soft); }
+.stage { position: relative; display: flex; justify-content: center; padding-right: 60px; align-items: end; padding-top: 70px; }
+.phone { width: 292px; flex: none; border: 9px solid #000b2b; border-radius: 46px; background: #000b2b; overflow: hidden; box-shadow: 0 0 0 1.5px #3b5aa6; }
+.phone img { display: block; width: 100%; height: auto; border-radius: 37px; }
+[data-theme=light] .night, [data-theme=dark] .day { display: none; }
+.hero .phone { z-index: 2; margin-bottom: -26px; }
+.hero .candle { width: 170px; z-index: 3; margin: 0 -34px -34px 0; }
+.lamp { position: absolute; z-index: 4; right: -132px; top: -88px; width: 330px; padding: 0; border: 0; background: none; cursor: pointer; }
+.lamp svg { display: block; width: 100%; overflow: visible; }
+.head { transform-origin: 96px 9px; animation: sway 5.2s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
+.beam { opacity: 0; pointer-events: none; }
+[data-theme=dark] .beam { opacity: 1; }
+.hint { position: absolute; right: -62px; top: 178px; z-index: 4; font: 18px Hand, cursive; color: var(--soft); rotate: -4deg; }
+.candle { flex: none; overflow: visible; }
+.flame { transform-origin: 14px 38px; animation: flick 1.7s ease-in-out infinite; }
+@keyframes flick { 0%, 100% { transform: scaleY(.94) rotate(-4deg); } 35% { transform: scaleY(1.12) rotate(4deg); } 65% { transform: scaleY(1) rotate(-1deg); } }
+section { padding-block: clamp(64px, 8vw, 112px); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(30px, 6vw, 90px); align-items: center; }
+.pair .phone { justify-self: center; }
+.soft { color: var(--soft); }
+form label { display: block; margin-top: 30px; font-weight: 600; }
+form div { display: flex; gap: 10px; margin-top: 8px; }
+input { flex: 1; font: 18px 'DM Sans', sans-serif; color: var(--ink); background: var(--panel); border: 1.5px solid var(--line); border-radius: 16px; padding: 15px 18px; }
+.note { background: #8ccbff; color: #001040; padding: 26px 28px 30px; rotate: -1.5deg; max-width: 440px; width: 100%; justify-self: center; min-height: 330px; box-shadow: 0 -16px 0 #6db8f5 inset, 10px 14px 0 rgb(0 16 64 / .1); }
+.note ul { list-style: none; margin: 0; padding: 0; }
+.note li { padding: 12px 0; }
+.note b { display: block; font: 23px/1.3 Hand, cursive; overflow-wrap: anywhere; }
+.note span { font-size: 15px; }
+.white { background: var(--panel); }
+.dark { background: #022069; color: #fff; }
+.dark p { color: #c9daff; }
+.dark .candle { width: min(300px, 70vw); justify-self: center; }
+.dark .button { background: #fff; color: #022069; margin-top: 28px; }
+.out .flame, .out .glow { display: none; }
+.smoke { display: none; }
+.out .smoke { display: block; }
+.out .awake, .candle .asleep { display: none; }
+.out .asleep { display: block; }
+.exams { display: flex; flex-wrap: wrap; gap: 4px 30px; margin: 36px 0 0; padding: 0; list-style: none; font: 700 clamp(26px, 4vw, 46px)/1.25 Bricolage, sans-serif; letter-spacing: -.02em; }
+.exams li:nth-child(3n + 2) { color: var(--blue); }
+.two { display: flex; justify-content: center; align-items: flex-start; }
+.two .phone { width: 236px; }
+.two .phone + .phone { margin: 70px 0 0 -46px; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 44px; }
+.facts div { border-top: 3px solid var(--blue); padding-top: 18px; }
+.facts h3 { font-size: 23px; }
+details { border-top: 1.5px solid var(--line); }
+details:last-child { border-bottom: 1.5px solid var(--line); }
+summary { cursor: pointer; padding: 20px 44px 20px 0; font-weight: 600; font-size: 19px; list-style: none; position: relative; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: '+'; position: absolute; right: 8px; top: 12px; font-size: 28px; color: var(--blue); }
+details[open] summary::after { content: '\2212'; }
+details p { margin: 0 0 22px; }
+.last { text-align: center; padding-bottom: 0; background: linear-gradient(var(--bg), var(--sky)); }
+.last .button { margin-top: 28px; }
+.last .candle { display: block; width: 190px; margin: 34px auto -12px; }
+@media (max-width: 900px) {
+  .scene, .pair { grid-template-columns: minmax(0, 1fr); }
+  .words { padding-block: 26px 0; }
+  .lamp { right: -46px; top: -34px; width: 220px; }
+  .hint { right: 196px; top: 14px; }
+  .stage { padding: 92px 40px 0 0; }
+  .hero .phone { width: 250px; }
+  .hero .candle { width: 128px; margin-right: -30px; }
+  .facts { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+}
+@media (max-width: 480px) { .two .phone { width: 190px; } form div { flex-wrap: wrap; } form .button { width: 100%; } input { flex-basis: 100%; } }
 </style>
 </head>
 <body>
-<header><nav><a href="index.html">StudentOS</a><a href="privacy.html">Privacy</a><a href="rules.html">Terms</a></nav></header>
-<main>
-<h1>A homework planner that plans your night</h1>
-<p>Write down what's due the way you'd text it, like "bio worksheet tomorrow". StudentOS puts your evening in order, adds breaks and shows the time you'll be done.</p>
-<p>It's a free iPhone app for students 13 and older (15 in France), from 8th grade through college. It isn't on the App Store yet.</p>
-<h2>Everything for school in one place</h2>
-<p>Classes, homework and a calendar. Grades, your GPA, and what you need on your final.</p>
-<h2>Lock in</h2>
-<p>Put your phone down and a candle lights. Pick it up and the candle goes out. Do it alone or with friends.</p>
-<h2>Study a little every day</h2>
-<p>Five questions a day from your own flashcards. The ones you miss come back until you know them.</p>
-<h2>Find what's worth applying to</h2>
-<p>Competitions, summer programs and scholarships in the US, the UK and France, checked on their official pages.</p>
-<h2 id="help">Need help?</h2>
-<p>Write to <a href="mailto:myStudentOS@outlook.com">myStudentOS@outlook.com</a> and we'll get back to you.</p>
-<h2>I can't sign in</h2>
-<p>Use the same button you signed up with, such as Continue with Apple. If that doesn't work, write to us.</p>
-<h2>Something on my school's board is wrong</h2>
-<p>Open it and tap "Report this". You can block whoever pinned it there too.</p>
-<h2>I want to delete my account</h2>
-<p>In the app, open You, then Delete account. Everything is deleted right away.</p>
-</main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="wax"><stop stop-color="#fff"/><stop offset=".6" stop-color="#e3eeff"/><stop offset="1" stop-color="#a9cbfa"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#4c9bff" stop-opacity=".55"/><stop offset=".55" stop-color="#4c9bff" stop-opacity=".16"/><stop offset="1" stop-color="#4c9bff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="shade" x2="1" y2="1"><stop stop-color="#3fa2ff"/><stop offset=".55" stop-color="#0a5cf0"/><stop offset="1" stop-color="#0338b0"/></linearGradient>
+  <linearGradient id="beam" x2="0" y2="1"><stop stop-color="#9cc9ff" stop-opacity=".5"/><stop offset=".6" stop-color="#4c9bff" stop-opacity=".14"/><stop offset="1" stop-color="#4c9bff" stop-opacity="0"/></linearGradient>
+  <g id="lucien">
+    <path d="M88 133c14-9 24 4 12 10" stroke="#e0a93b" stroke-width="5" stroke-linecap="round" fill="none"/><ellipse cx="60" cy="135" rx="35" ry="8" fill="#c98f26"/><ellipse cx="60" cy="132" rx="35" ry="7.5" fill="#f2c35b"/>
+    <path d="M38 65a7 7 0 0 1 7-7h30a7 7 0 0 1 7 7v67c-6 4.500-38 4.500-44 0z" fill="url(#wax)"/><path d="M69 58h6a7 7 0 0 1 7 7v13a4 4 0 0 1-8 0v-6a3 3 0 0 0-5-2z" fill="#fff"/>
+    <path d="M60 59v-8" stroke="#0a1f5c" stroke-width="3" stroke-linecap="round"/><ellipse cx="46" cy="86" rx="3.600" ry="2.300" fill="#ff9db0" opacity=".6"/><ellipse cx="72" cy="86" rx="3.600" ry="2.300" fill="#ff9db0" opacity=".6"/>
+  </g></defs></svg>
+
+<div class="hero">
+  <div class="stars" aria-hidden="true"></div>
+  <header class="wide top"><a href="index.html"><img src="icon.png" alt="" width="40" height="40">Lucien</a><a class="hide" href="#try">Try it</a><a class="hide" href="#lockin">Lock in</a><a href="#help">Help</a></header>
+  <div class="wide scene">
+    <div class="words">
+      <h1>Know when you'll be done tonight</h1>
+      <p>Tell Lucien what's due. He puts it in order, adds breaks, and gives you a time you're free.</p>
+      <a class="button" href="https://apps.apple.com/app/id6852285303">Get it on the App Store</a>
+      <small>Free, for iPhone. 8th grade through college.</small>
+    </div>
+    <div class="stage">
+      <button class="lamp" id="lamp" type="button" aria-label="Desk lamp: switch between day and night" aria-pressed="false">
+        <svg viewBox="0 0 124 104" fill="none" aria-hidden="true"><path d="M260-30 96 9" stroke="#0b2a72" stroke-width="6" stroke-linecap="round"/><g class="head"><path d="M96 9 76 34" stroke="#0b2a72" stroke-width="6" stroke-linecap="round"/><circle cx="96" cy="9" r="6.500" fill="#17439e"/><g transform="translate(56 58) rotate(38)"><path class="beam" d="M-32 6h64l70 200h-204z" fill="url(#beam)"/><ellipse cy="12" rx="11" ry="12" fill="#f2f7ff"/><path d="M-8-32h16a4 4 0 0 1 4 4v6c14 4 22 16 23 32a2.500 2.500 0 0 1-2.500 2.500h-65a2.500 2.500 0 0 1-2.500-2.500c1-16 9-28 23-32v-6a4 4 0 0 1 4-4z" fill="url(#shade)"/><path d="M-24 4c2-10 7-17 15-20" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/></g></g></svg>
+      </button>
+      <span class="hint" aria-hidden="true">tap the lamp</span>
+      <svg class="candle" viewBox="0 -22 120 184" role="img" aria-label="Lucien, a smiling candle"><circle class="glow" cx="60" cy="41" r="44" fill="url(#glow)"/><use href="#lucien"/><g class="face"></g></svg>
+      <div class="phone"><img class="day" src="plan-light.webp" width="640" height="1312" alt="Lucien planning an evening: three things that can't wait, done at 8:45 PM"><img class="night" src="plan-dark.webp" width="640" height="1312" alt="The same plan in dark mode" loading="lazy"></div>
+    </div>
+  </div>
+</div>
+
+<section id="try"><div class="wide pair">
+  <div>
+    <h2>Write homework like you'd text it</h2>
+    <p class="soft">Lucien finds the day by himself. Paste a whole list, or take a photo of the board, and he types it out for you.</p>
+    <form id="form"><label for="work">Try one</label><div><input id="work" maxlength="70" autocomplete="off" placeholder="bio worksheet tomorrow"><button class="button">Add</button></div></form>
+  </div>
+  <div class="note"><ul id="list" aria-live="polite"><li><b>Titration lab report</b><span>Due Friday</span></li><li><b>Read chapters 4 and 5</b><span>Due tomorrow</span></li></ul></div>
+</div></section>
+
+<section class="dark" id="lockin"><div class="wide pair">
+  <svg class="candle" id="big" viewBox="0 -22 120 184" role="img" aria-label="Lucien's candle"><circle class="glow" cx="60" cy="41" r="44" fill="url(#glow)"/><use href="#lucien"/><g class="face"></g></svg>
+  <div>
+    <h2 id="lit">Put your phone down and he stays lit</h2>
+    <p id="why">Pick it up and he goes out. That's the whole trick. Lock in alone, or with friends who all have to leave their phones alone too.</p>
+    <button class="button" id="pick" type="button">Pick the phone up</button>
+  </div>
+</div></section>
+
+<section><div class="wide pair">
+  <div>
+    <h2>Lessons that make you do it</h2>
+    <p class="soft">Math, science, history and more. A short explanation, then questions until you get three right in a row. Miss one and it comes back tomorrow.</p>
+    <p class="soft">Got an exam? Pick the date and Lucien splits the work into days.</p>
+    <ul class="exams"><li>SAT</li><li>IB</li><li>GCSE</li><li>A levels</li><li>Abitur</li><li>Bac</li><li>Leaving Cert</li><li>Matura</li><li>Class finals</li></ul>
+    <p class="soft" style="font-size:14px">These are our own questions, in English, and they don't cover every topic yet. The exam boards aren't involved with Lucien. SAT is a trademark of College Board.</p>
+  </div>
+  <div class="phone"><img class="day" src="question-light.webp" width="640" height="1312" loading="lazy" alt="A physics question about a ball thrown straight up, with a number pad"><img class="night" src="question-dark.webp" width="640" height="1312" loading="lazy" alt="A physics question in dark mode"></div>
+</div></section>
+
+<section class="white"><div class="wide pair">
+  <div class="phone"><img class="day" src="gpa-light.webp" width="640" height="1312" loading="lazy" alt="A GPA of 3.50 unweighted and 3.88 weighted, with a grade for each class"><img class="night" src="gpa-dark.webp" width="640" height="1312" loading="lazy" alt="The GPA page in dark mode"></div>
+  <div>
+    <h2>See your GPA before report cards do</h2>
+    <p class="soft">Paste your grades page or share a screenshot, and your classes fill themselves in. Then ask the question everyone asks in June: what do I need on the final?</p>
+  </div>
+</div></section>
+
+<section><div class="wide pair">
+  <div>
+    <h2>College stuff, kept in order</h2>
+    <p class="soft">Keep your college list, essays, internships and deadlines in one place. Your clubs and hours turn into a one-page resume you can send.</p>
+    <p class="soft">Already in college? Give Lucien your syllabus and he pulls out the due dates.</p>
+  </div>
+  <div class="two"><div class="phone"><img class="day" src="college-light.webp" width="640" height="1312" loading="lazy" alt="The College page: college list, internships, resume and syllabus reader"><img class="night" src="college-dark.webp" width="640" height="1312" loading="lazy" alt="The College page in dark mode"></div><div class="phone"><img class="day" src="resume-light.webp" width="640" height="1312" loading="lazy" alt="A resume made from a student's activities"><img class="night" src="resume-dark.webp" width="640" height="1312" loading="lazy" alt="The resume in dark mode"></div></div>
+</div></section>
+
+<section class="white"><div class="wide">
+  <h2>Your stuff stays yours</h2>
+  <div class="facts">
+    <div><h3>No ads</h3><p class="soft">We don't show ads, sell your information or follow you around other apps.</p></div>
+    <div><h3>Photos stay on your phone</h3><p class="soft">When you scan a worksheet, your iPhone reads it. The picture is never sent to us.</p></div>
+    <div><h3>Delete means delete</h3><p class="soft">One button in the app deletes your account and everything in it. <a href="privacy.html">Read the privacy policy</a>.</p></div>
+  </div>
+</div></section>
+
+<section id="help"><div class="wide pair" style="align-items:start">
+  <div>
+    <h2>Questions</h2>
+    <p class="soft">Something else? Write to <a href="mailto:myStudentOS@outlook.com">myStudentOS@outlook.com</a> and we'll get back to you.</p>
+  </div>
+  <div>
+    <details open><summary>Is this the app that was called StudentOS?</summary><p>Yes. Same app, same account, new name. Nothing you saved has changed.</p></details>
+    <details><summary>How much is it?</summary><p>It's free, with no ads.</p></details>
+    <details><summary>Who can use it?</summary><p>Students 13 and older, from 8th grade through college. In some countries in Europe you have to be 14, 15 or 16, and the app tells you when you pick yours.</p></details>
+    <details><summary>Does it work with Canvas?</summary><p>Yes. Connect your Canvas calendar and your due dates come in by themselves. For anything else, share the page, a screenshot or a PDF.</p></details>
+    <details><summary>I can't sign in</summary><p>Use the same button you signed up with, such as Continue with Apple. If that doesn't work, write to us.</p></details>
+    <details><summary>Something on my school's board is wrong</summary><p>Open it and tap "Report this". You can block whoever pinned it there too.</p></details>
+    <details><summary>How do I delete my account?</summary><p>In the app, open You, then Delete account. Everything is deleted right away.</p></details>
+  </div>
+</div></section>
+
+<section class="last"><div class="wide">
+  <h2>Go be done by nine</h2>
+  <a class="button" href="https://apps.apple.com/app/id6852285303">Get it on the App Store</a>
+  <svg class="candle" viewBox="0 -22 120 184" aria-hidden="true"><circle class="glow" cx="60" cy="41" r="44" fill="url(#glow)"/><use href="#lucien"/><g class="face"></g></svg>
+</div></section>
+
+<footer><div class="wide">
+  <nav><a href="privacy.html">Privacy</a><a href="rules.html">Terms</a><a href="#help">Help</a><a href="mailto:myStudentOS@outlook.com">myStudentOS@outlook.com</a></nav>
+  <p>The app pictures show a made-up student. App Store and iPhone are trademarks of Apple Inc.</p>
+</div></footer>
+
+<script>
+{
+  // The flame and face are drawn here, so the page can blow him out.
+  for (const face of document.querySelectorAll('.face')) face.innerHTML = `
+    <g class="awake"><circle cx="51.5" cy="78" r="3.4" fill="#0a1f5c"/><circle cx="67" cy="78" r="3.4" fill="#0a1f5c"/><circle cx="52.7" cy="76.8" r="1.1" fill="#fff"/><circle cx="68.2" cy="76.8" r="1.1" fill="#fff"/><path d="M54 85c1 6.500 9.500 6.500 10.500 0z" fill="#0a1f5c" stroke="#0a1f5c" stroke-width="2" stroke-linejoin="round"/></g>
+    <g class="asleep" fill="none" stroke="#0a1f5c" stroke-width="2.2" stroke-linecap="round"><path d="M48 78c1.500 2.200 5 2.200 6.500 0M64 78c1.500 2.200 5 2.200 6.500 0M56 88c2-1.500 5-1.500 7 0"/></g>
+    <path class="smoke" d="M60 46c-7-6 7-11 0-18s6-10 1-16" stroke="#93a6d6" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <g transform="translate(44 13) scale(1.143 1.1)"><g class="flame"><path d="M14 1c3 8 12 14 12 25a12 12 0 0 1-24 0c0-8 9-14 12-25z" fill="#5db2ff"/><path d="M14 14c2 5 7 8 7 14a7 7 0 0 1-14 0c0-5 5-9 7-14z" fill="#fff"/></g></g>`;
+
+  const root = document.documentElement;
+  const lamp = document.getElementById('lamp');
+  const show = () => lamp.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+  show();
+  lamp.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    show();
+    try { localStorage.setItem('lamp', root.dataset.theme); } catch {}
+  });
+
+  const DAYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+  const SHORT = /\b(?:due\s+)?(?:(?:by|on|this|next)\s+)?(today|tonight|tomorrow|tmr|tmrw|sun(?:day)?|mon(?:day)?|tue(?:s|sday)?|wed(?:nesday)?|thu(?:r|rs|rsday)?|fri(?:day)?|sat(?:urday)?)\b/i;
+  const read = (text) => {
+    const found = SHORT.exec(text);
+    const word = found?.[1].toLowerCase();
+    const day = !word ? null : /^to(day|night)/.test(word) ? 'today' : /^t(om|mr)/.test(word) ? 'tomorrow' : DAYS.find((name) => name.startsWith(word.slice(0, 3)));
+    const rest = (found ? text.replace(found[0], ' ') : text).replace(/\s+/g, ' ').trim() || text.trim();
+    return { title: rest[0].toUpperCase() + rest.slice(1), due: day ? `Due ${DAYS.includes(day) ? day[0].toUpperCase() + day.slice(1) : day}` : 'No date yet' };
+  };
+  const list = document.getElementById('list');
+  const work = document.getElementById('work');
+  document.getElementById('form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const { title, due } = read(work.value.trim() || work.placeholder);
+    const row = document.createElement('li');
+    const name = document.createElement('b');
+    const when = document.createElement('span');
+    name.textContent = title;
+    when.textContent = due;
+    row.append(name, when);
+    list.prepend(row);
+    while (list.children.length > 4) list.lastChild.remove();
+    work.value = '';
+    work.focus();
+  });
+
+  const big = document.getElementById('big');
+  const pick = document.getElementById('pick');
+  pick.addEventListener('click', () => {
+    const isOut = big.classList.toggle('out');
+    document.getElementById('lit').textContent = isOut ? 'And he went out' : "Put your phone down and he stays lit";
+    pick.textContent = isOut ? 'Put it back down' : 'Pick the phone up';
+  });
+}
+</script>
 </body>
 </html>
